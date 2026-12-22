@@ -3,17 +3,18 @@ package com.example.danteinfernus;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class SinManager {
     public static final int MAX_SINS = 2;
 
-    public static List<Sin> get(ServerPlayer player) {
+    public static List<Sin> get(Player player) {
         return player.getData(ModAttachments.SINS);
     }
 
-    public static boolean has(ServerPlayer player, Sin sin) {
+    public static boolean has(Player player, Sin sin) {
         return get(player).contains(sin);
     }
 

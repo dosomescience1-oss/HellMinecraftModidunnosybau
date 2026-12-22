@@ -10,6 +10,10 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(DanteInfernus.MODID);
     public static final Map<Sin, DeferredItem<Item>> SIN_ITEMS = new EnumMap<>(Sin.class);
 
+    /** Fills the inventory slots locked by the Sin of Greed. Never droppable, removed if it leaves those slots. */
+    public static final DeferredItem<Item> SEALED_SLOT =
+            ITEMS.registerSimpleItem("sealed_slot", new Item.Properties().stacksTo(1));
+
     static {
         for (Sin sin : Sin.values()) {
             SIN_ITEMS.put(sin, ITEMS.registerSimpleItem("sin_" + sin.getSerializedName(),
