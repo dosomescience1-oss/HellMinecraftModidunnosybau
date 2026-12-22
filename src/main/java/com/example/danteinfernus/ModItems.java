@@ -1,0 +1,19 @@
+package com.example.danteinfernus;
+
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(DanteInfernus.MODID);
+    public static final Map<Sin, DeferredItem<Item>> SIN_ITEMS = new EnumMap<>(Sin.class);
+
+    static {
+        for (Sin sin : Sin.values()) {
+            SIN_ITEMS.put(sin, ITEMS.registerSimpleItem("sin_" + sin.getSerializedName(),
+                    new Item.Properties().stacksTo(1)));
+        }
+    }
+}
