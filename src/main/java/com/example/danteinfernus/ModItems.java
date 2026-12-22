@@ -14,6 +14,10 @@ public class ModItems {
     public static final DeferredItem<Item> SEALED_SLOT =
             ITEMS.registerSimpleItem("sealed_slot", new Item.Properties().stacksTo(1));
 
+    /** Crafted. Given to a Cleric to get a replacement Sin item for a sin the player already has. */
+    public static final DeferredItem<Item> ATONEMENT =
+            ITEMS.registerSimpleItem("atonement", new Item.Properties());
+
     static {
         for (Sin sin : Sin.values()) {
             SIN_ITEMS.put(sin, ITEMS.registerSimpleItem("sin_" + sin.getSerializedName(),
