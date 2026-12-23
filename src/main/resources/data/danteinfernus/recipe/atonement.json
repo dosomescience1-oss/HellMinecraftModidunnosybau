@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:book" }
+  ],
+  "result": {
+    "id": "danteinfernus:atonement",
+    "count": 1
+  }
+}

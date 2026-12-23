@@ -16,4 +16,8 @@ public class ModAttachments {
                     .serialize(Sin.CODEC.listOf())
                     .copyOnDeath()
                     .build());
+
+    // Scratch data for sin effects. Not saved, not copied on death.
+    public static final Supplier<AttachmentType<SinState>> STATE = TYPES.register("sin_state",
+            () -> AttachmentType.builder(() -> new SinState()).build());
 }
