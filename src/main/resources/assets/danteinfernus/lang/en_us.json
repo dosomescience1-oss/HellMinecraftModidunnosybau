@@ -10,5 +10,7 @@
   "item.danteinfernus.sin_treachery": "Sin of Treachery",
   "item.danteinfernus.sealed_slot": "Sealed Slot",
   "item.danteinfernus.atonement": "Atonement",
-  "message.danteinfernus.heresy_denied": "Your heresy forbids this."
+  "message.danteinfernus.heresy_denied": "Your heresy forbids this.",
+  "item.danteinfernus.infernum_eye": "Infernum Eye",
+  "subtitles.danteinfernus.eye_call": "Infernum Eye calls"
 }

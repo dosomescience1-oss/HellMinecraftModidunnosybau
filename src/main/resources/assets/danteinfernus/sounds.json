@@ -1,0 +1,8 @@
+{
+  "eye_call": {
+    "sounds": [
+      { "name": "minecraft:item.goat_horn.sound.0", "type": "event" }
+    ],
+    "subtitle": "subtitles.danteinfernus.eye_call"
+  }
+}
