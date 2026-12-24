@@ -1,0 +1,12 @@
+{
+  "structures": [
+    { "structure": "danteinfernus:gate", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 24,
+    "spread": 3,
+    "count": 64,
+    "preferred_biomes": "#minecraft:stronghold_biased_to"
+  }
+}

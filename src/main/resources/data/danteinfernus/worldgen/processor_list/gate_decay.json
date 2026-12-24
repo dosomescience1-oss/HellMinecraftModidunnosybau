@@ -1,0 +1,5 @@
+{
+  "processors": [
+    { "processor_type": "danteinfernus:gate_decay" }
+  ]
+}

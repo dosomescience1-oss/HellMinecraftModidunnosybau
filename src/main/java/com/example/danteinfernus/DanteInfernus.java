@@ -1,5 +1,7 @@
 package com.example.danteinfernus;
 
+import com.example.danteinfernus.eye.ModSounds;
+import com.example.danteinfernus.gate.ModStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -10,5 +12,7 @@ public class DanteInfernus {
     public DanteInfernus(IEventBus modBus) {
         ModItems.ITEMS.register(modBus);
         ModAttachments.TYPES.register(modBus);
+        ModSounds.SOUNDS.register(modBus);
+        ModStructures.PROCESSORS.register(modBus);
     }
 }
