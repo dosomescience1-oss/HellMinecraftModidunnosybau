@@ -6,15 +6,15 @@ import net.minecraft.resources.ResourceLocation;
 
 /** The nine circles. The dimension of each one is danteinfernus:<id>. */
 public enum Layer {
-    LIMBO("The First Circle", 0xE8F0F2, 0xA9C7D1, Style.MIST),
-    LUST("The Second Circle", 0xF3D1FF, 0xB04BFF, Style.SWIRL),
-    GLUTTONY("The Third Circle", 0xC9D6A8, 0x7E9A4A, Style.FALL),
-    GREED("The Fourth Circle", 0xFFF2A0, 0xFFC21F, Style.RISE),
-    WRATH("The Fifth Circle", 0xC9D9C0, 0x4D6B45, Style.RISE),
-    HERESY("The Sixth Circle", 0xFFD0D0, 0xE02A2A, Style.RISE),
-    VIOLENCE("The Seventh Circle", 0xFFB3A0, 0xC22A1A, Style.FALL),
-    FRAUD("The Eighth Circle", 0xE3FFB0, 0x8CCB2E, Style.MIST),
-    TREACHERY("The Ninth Circle", 0xF0FBFF, 0x66B8FF, Style.FALL);
+    LIMBO("Circle of wandering, longing souls", 0xE8F0F2, 0xA9C7D1, Style.MIST),
+    LUST("Circle of eternal, howling storms", 0xF3D1FF, 0xB04BFF, Style.SWIRL),
+    GLUTTONY("Circle of endless, freezing mire", 0xC9D6A8, 0x7E9A4A, Style.FALL),
+    GREED("Circle of crushing, gilded weight", 0xFFF2A0, 0xFFC21F, Style.RISE),
+    WRATH("Circle of boiling, savage blood", 0xC9D9C0, 0x4D6B45, Style.RISE),
+    HERESY("Circle of burning, iron tombs", 0xFFD0D0, 0xE02A2A, Style.RISE),
+    VIOLENCE("Circle of weeping, crimson rivers", 0xFFB3A0, 0xC22A1A, Style.FALL),
+    FRAUD("Circle of shadowed, shifting pits", 0xE3FFB0, 0x8CCB2E, Style.MIST),
+    TREACHERY("Circle of silent, frozen lake", 0xF0FBFF, 0x66B8FF, Style.FALL);
 
     /** How the particles of the arrival effect move. */
     public enum Style { MIST, SWIRL, RISE, FALL }

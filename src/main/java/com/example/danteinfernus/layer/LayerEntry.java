@@ -18,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
- * Shown when a player arrives in a circle: the name of the circle in the big title and "The Nth Circle" under it,
+ * Shown when a player arrives in a circle: the name of the circle in the big title and a short description of the circle under it,
  * both in the font danteinfernus:layer_title, plus the arrival effect. To change the font, replace
  * assets/danteinfernus/font/title.ttf, or point font/layer_title.json at another file.
  */
