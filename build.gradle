@@ -27,11 +27,6 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
-    maven {
-        name = 'Cascade'
-        url = 'https://raw.githubusercontent.com/ChocoBooyy/maven/main'
-        content { includeGroup 'dev.chocoboy.cascade' }
-    }
 }
 
 base {
@@ -110,7 +105,8 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 
     // Cascade: particle / beam / camera shake library. Players need the Cascade jar in their mods folder too.
-    implementation "dev.chocoboy.cascade:cascade-neoforge:1.0.0+1.21.1"
+    // Kept in ./libs (MIT licence) so builds don't depend on an outside server being up.
+    implementation files("libs/cascade-neoforge-1.0.0+1.21.1.jar")
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
