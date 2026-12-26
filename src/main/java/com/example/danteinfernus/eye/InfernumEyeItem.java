@@ -80,5 +80,12 @@ public class InfernumEyeItem extends Item {
         for (int i = 0; i < 3; i++) {
             Scheduler.schedule(level.getServer(), i * 100, () -> EyeVfx.pillar(level, base));
         }
+        // an arrow of light in front of the player, pointing to the gate, for the next 5 seconds
+        for (int t = 0; t < 100; t += 4) {
+            Scheduler.schedule(level.getServer(), t, () -> {
+                if (player.isRemoved() || player.level() != level) return;
+                EyeVfx.arrow(level, player.position(), center.getX() + 0.5 - player.getX(), center.getZ() + 0.5 - player.getZ());
+            });
+        }
     }
 }

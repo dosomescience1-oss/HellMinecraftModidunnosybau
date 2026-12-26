@@ -4,6 +4,7 @@ import dev.chocoboy.cascade.Vfx;
 import dev.chocoboy.cascade.engine.effect.BlendMode;
 import dev.chocoboy.cascade.engine.effect.SpriteId;
 import dev.chocoboy.cascade.engine.emitter.ShapeSpec;
+import dev.chocoboy.cascade.engine.math.Vec3f;
 import dev.chocoboy.cascade.engine.tween.Easings;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
@@ -60,5 +61,40 @@ public class EyeVfx {
                         .gradient(Easings.LINEAR, BLUE, DEEP)
                         .sprite(SpriteId.SPARK))
                 .play(level, base);
+    }
+
+    /**
+     * An arrow of light floating in front of the player and pointing toward (dx, dz). Each call draws it for
+     * about 8 ticks, so it is called every 4 ticks and follows the player as they move.
+     */
+    public static void arrow(ServerLevel level, Vec3 playerPos, double dx, double dz) {
+        double len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 4) return; // already at the gate
+        double ux = dx / len, uz = dz / len;
+        Vec3 start = playerPos.add(ux * 2.5, 1.1, uz * 2.5);
+        Vec3 tip = start.add(ux * 4.5, 0, uz * 4.5);
+        Vec3 shaftEnd = tip.subtract(start); // local to `start`
+        Vec3f zero = new Vec3f(0, 0, 0);
+        arrowLine(level, start, zero, new Vec3f((float) shaftEnd.x, 0, (float) shaftEnd.z), 36);
+        for (double sign : new double[] {1, -1}) { // the two sides of the arrowhead, swept back from the tip
+            double ang = Math.toRadians(150 * sign);
+            double hx = ux * Math.cos(ang) - uz * Math.sin(ang);
+            double hz = ux * Math.sin(ang) + uz * Math.cos(ang);
+            arrowLine(level, start, new Vec3f((float) shaftEnd.x, 0, (float) shaftEnd.z),
+                    new Vec3f((float) (shaftEnd.x + hx * 1.6), 0, (float) (shaftEnd.z + hz * 1.6)), 16);
+        }
+    }
+
+    private static void arrowLine(ServerLevel level, Vec3 origin, Vec3f from, Vec3f to, int count) {
+        Vfx.emitter()
+                .shape(ShapeSpec.line(from, to))
+                .count(count)
+                .lifetime(8)
+                .speed(0.01f)
+                .size(0.16f, 0.06f, Easings.LINEAR)
+                .alpha(1f, 0.2f, Easings.LINEAR)
+                .gradient(Easings.LINEAR, PALE, BLUE)
+                .blend(BlendMode.ADDITIVE)
+                .play(level, origin);
     }
 }
