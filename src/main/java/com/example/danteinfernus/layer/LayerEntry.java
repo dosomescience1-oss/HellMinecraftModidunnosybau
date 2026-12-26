@@ -46,6 +46,7 @@ public class LayerEntry {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.WARDEN_EMERGE, SoundSource.AMBIENT, 0.5f, 0.6f);
             LayerEntryVfx.play(level, player.position(), layer);
+            LayerSfx.playOne(level, player, layer); // one of the circle's own sounds right away
         });
     }
 }
