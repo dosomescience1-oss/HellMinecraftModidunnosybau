@@ -140,9 +140,30 @@ public enum BossIntroVfx {
                     .flock(2.5f, 0.6f, 0.4f, 0.2f, 0.7f).attractor(0, -4f, 0, 0.8f)
                     .size(0.22f, 0f, Easings.EASE_OUT_QUAD).alpha(1f, 0f, Easings.LINEAR)
                     .gradient(Easings.LINEAR, bright, mid, dark).sprite(SpriteId.SPARK).stretch(1.2f));
-            case MINOTAUR -> seq.emit(pos.add(0, 0.5, 0), Vfx.emitter() // rock thrown up as he lands
-                    .shape(ShapeSpec.disc(2.5f)).count(70).lifetime(45).speed(0.35f).jet(0, 1, 0, 0.7f)
-                    .gravity(0, -0.06f, 0).block(Blocks.STONE).spin(0.5f).size(0.3f, 0.3f, Easings.LINEAR));
+            case MINOTAUR -> seq // he slams down twice: rock thrown up, a dust ring, and the ground shakes
+                    .shake(pos, 0.7f, 20)
+                    .emit(pos.add(0, 0.5, 0), Vfx.emitter() // big chunks of stone
+                            .shape(ShapeSpec.disc(3f)).count(160).lifetime(55).speed(0.7f).jet(0, 1, 0, 0.8f)
+                            .gravity(0, -0.08f, 0).block(Blocks.STONE).spin(0.6f).collide(0.3f, 0.3f)
+                            .size(0.45f, 0.45f, Easings.LINEAR))
+                    .emit(pos.add(0, 0.5, 0), Vfx.emitter() // dark deepslate rubble, a smaller second layer
+                            .shape(ShapeSpec.disc(2f)).count(90).lifetime(50).speed(0.55f).jet(0, 1, 0, 1.0f)
+                            .gravity(0, -0.08f, 0).block(Blocks.DEEPSLATE).spin(0.6f)
+                            .size(0.3f, 0.3f, Easings.LINEAR))
+                    .emit(pos.add(0, 0.3, 0), Vfx.emitter() // dust ring racing outward along the ground
+                            .shape(ShapeSpec.ring(1f)).count(110).lifetime(40).speed(0.9f)
+                            .size(1.2f, 2.6f, Easings.LINEAR).alpha(0.7f, 0f, Easings.LINEAR)
+                            .gradient(Easings.LINEAR, bright, mid, dark).sprite(SpriteId.SMOKE).blend(BlendMode.ALPHA).lit().soft())
+                    .delay(10)
+                    .shake(pos, 0.9f, 25)
+                    .emit(pos.add(0, 0.3, 0), Vfx.emitter() // second, wider ring
+                            .shape(ShapeSpec.ring(1f)).count(140).lifetime(45).speed(1.2f)
+                            .size(1.4f, 3.2f, Easings.LINEAR).alpha(0.6f, 0f, Easings.LINEAR)
+                            .gradient(Easings.LINEAR, bright, mid, dark).sprite(SpriteId.SMOKE).blend(BlendMode.ALPHA).lit().soft())
+                    .emit(pos.add(0, 0.5, 0), Vfx.emitter() // low red embers, his rage
+                            .shape(ShapeSpec.sphere(1.5f)).count(80).lifetime(35).speed(0.4f)
+                            .gravity(0, -0.02f, 0).size(0.3f, 0f, Easings.EASE_OUT_QUAD).alpha(1f, 0f, Easings.LINEAR)
+                            .gradient(Easings.LINEAR, 0xFFE0A0, 0xFF5A1F, 0x5A0A00).sprite(SpriteId.SPARK));
             case GERYON -> seq.emit(pos, Vfx.emitter() // drifting poison cloud
                     .shape(ShapeSpec.sphere(3.5f)).rate(10f, 30).lifetime(55).speed(0.04f).curl(0.15f, 0.4f)
                     .size(0.9f, 1.8f, Easings.LINEAR).alpha(0.45f, 0f, Easings.LINEAR)
