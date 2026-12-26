@@ -13,6 +13,7 @@ public class DanteInfernus {
         ModItems.ITEMS.register(modBus);
         ModAttachments.TYPES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
+        ModCreativeTabs.TABS.register(modBus);
         ModStructures.PROCESSORS.register(modBus);
     }
 }
